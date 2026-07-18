@@ -7,6 +7,9 @@ from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from tavily import TavilyClient
 
+from langchain_ollama import ChatOllama
+
+
 tavily = TavilyClient()
 
 @tool
@@ -22,7 +25,8 @@ def search(query: str) -> str:
     return tavily.search(query=query)
 
 
-llm = ChatOpenAI(model="gpt-5")
+# llm = ChatOpenAI(model="gpt-5")
+llm = ChatOllama(model="llama3.2:latest")
 tools = [search]
 agent = create_agent(model=llm,tools=tools)
 
